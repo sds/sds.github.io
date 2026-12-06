@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+import { formatDate, getPosts } from '../posts';
+
+const posts = await getPosts();
+---
+<Site>
+  <main id="main" class="wrap">
+    <figure class="masthead">
+      <img src="/assets/images/computers.jpg" alt="Two vintage computer terminals and keyboards on a workbench" width="1840" height="1232" fetchpriority="high" />
+    </figure>
+    <section id="archive" aria-labelledby="archive-title">
+      <h1 class="section-heading" id="archive-title">Writing</h1>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <h2><a href={post.url}>{post.title}</a></h2>
+            <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Site>

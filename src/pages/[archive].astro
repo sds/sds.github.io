@@ -1,0 +1,15 @@
+---
+export function getStaticPaths() {
+  return ['page2', 'page3', 'page4'].map((archive) => ({ params: { archive } }));
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Writing archive · Shane da Silva</title>
+    <link rel="canonical" href="https://shane.io/#archive" />
+    <meta http-equiv="refresh" content="0;url=/#archive" />
+  </head>
+  <body><a href="/#archive">View the writing archive</a></body>
+</html>

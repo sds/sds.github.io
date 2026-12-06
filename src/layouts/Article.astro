@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Site from './Site.astro';
+import { formatDate, type Post } from '../posts';
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post.entry);
+---
+<Site title={post.title} description={post.description} image={post.image}>
+  <main id="main" class="wrap">
+    <article class="article">
+      <header class="article-header">
+        <a class="back" href="/#archive">← All writing</a>
+        <h1>{post.title}</h1>
+        {post.description && <p class="standfirst">{post.description}</p>}
+        <time class="article-date" datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+      </header>
+      {post.image && <img class="article-cover" src={post.image} alt="" />}
+      <div class="prose"><Content /></div>
+      {post.source && <p class="source">Originally published on <a href={post.source}>{post.sourceLabel}</a>.</p>}
+    </article>
+  </main>
+</Site>
