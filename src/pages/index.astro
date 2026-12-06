@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { formatDate, getPosts } from '../posts';
 
 const posts = await getPosts();
@@ -10,7 +11,10 @@ const posts = await getPosts();
       <img src="/assets/images/computers.jpg" alt="Two vintage computer terminals and keyboards on a workbench" width="1840" height="1232" fetchpriority="high" />
     </figure>
     <section id="archive" aria-labelledby="archive-title">
-      <h1 class="section-heading" id="archive-title">Writing</h1>
+      <div class="section-heading">
+        <h1 id="archive-title">Writing</h1>
+        <SocialLinks label="Writing header links" />
+      </div>
       <ul class="post-list">
         {posts.map((post) => (
           <li>

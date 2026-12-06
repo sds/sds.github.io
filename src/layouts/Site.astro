@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import SocialLinks from '../components/SocialLinks.astro';
 import { getPosts } from '../posts';
 
 const { title, description = 'Coding by the woods', image = '/assets/images/computers.jpg' } = Astro.props;
@@ -32,29 +33,7 @@ const copyrightYears = firstYear === lastYear ? firstYear : `${firstYear}-${last
     <slot />
     <footer class="site-footer wrap">
       <a href="/">© {copyrightYears} {name}</a>
-      <nav aria-label="Footer navigation">
-        <a href="https://x.com/shanedasilva" aria-label="X (opens in a new tab)" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.312 17.403Z" />
-          </svg>
-        </a>
-        <a href="https://farcaster.xyz/sds" aria-label="Farcaster (opens in a new tab)" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d="M2 1.5h20v2.8h-2v2.3h2v15.9h-4.3l-2-11.1a3.8 4.4 0 0 0-7.4 0l-2 11.1H2V6.6h2V4.3H2Z" />
-          </svg>
-        </a>
-        <a href="https://github.com/sds" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.81 10.81 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.73.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
-          </svg>
-        </a>
-        <a href="/feed.xml" aria-label="RSS feed (opens in a new tab)" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9" />
-            <circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none" />
-          </svg>
-        </a>
-      </nav>
+      <SocialLinks label="Footer links" />
     </footer>
   </body>
 </html>
