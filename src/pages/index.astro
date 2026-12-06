@@ -9,6 +9,7 @@ const posts = await getPosts();
   <main id="main" class="wrap">
     <figure class="masthead">
       <img src="/assets/images/computers.jpg" alt="Two vintage computer terminals and keyboards on a workbench" width="1840" height="1232" fetchpriority="high" />
+      <video muted loop playsinline aria-hidden="true" data-src="/assets/images/computers.mp4"></video>
     </figure>
     <section id="archive" aria-labelledby="archive-title">
       <div class="section-heading">
@@ -26,3 +27,38 @@ const posts = await getPosts();
     </section>
   </main>
 </Site>
+
+<script>
+  const banner = document.querySelector<HTMLElement>('.masthead');
+  const video = banner?.querySelector('video');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (any-hover: hover)');
+
+  if (banner && video?.dataset.src && motion.matches) {
+    const source = video.dataset.src;
+    const play = () => {
+      video.muted = true;
+      void video.play().catch(() => {});
+    };
+
+    const preload = () => {
+      video.preload = 'auto';
+      video.src = source;
+      banner.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') play();
+      });
+      banner.addEventListener('pointerleave', () => {
+        video.pause();
+      });
+      video.addEventListener('playing', () => {
+        if (!video.paused) video.classList.add('has-played');
+      });
+      if (banner.matches(':hover')) play();
+    };
+
+    if (document.readyState === 'complete') {
+      preload();
+    } else {
+      window.addEventListener('load', preload, { once: true });
+    }
+  }
+</script>
